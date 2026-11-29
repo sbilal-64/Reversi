@@ -12,6 +12,12 @@ void initBoard(char board[][8], int size)
             board[i][j] = '.';
         }
     }
+    // Standard starting pos for both B and W in the center of the grid
+    board[3][3] = 'W';
+    board[3][4] = 'B';
+    board[4][3] = 'B';
+    board[4][4] = 'W';
+
 }
 void displayBoard(char board[][8], int size)
 {
