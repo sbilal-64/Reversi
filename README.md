@@ -8,6 +8,7 @@ The GUI is going to be a separate SFML front end built on top of the same consol
 ### 1. Board and display
 - `initBoard()` - standard starting position
 - `displayBoard()` - board with coordinates and disc counts
+- `countDiscs()` - count black and white discs that are shown under the board
 
 ### 2. Move input and turns
 - `parseMove()` - e.g. `"d3"` -> row/col, rejecting invalid input
@@ -26,7 +27,7 @@ The GUI is going to be a separate SFML front end built on top of the same consol
 ## Phase 2 - Completion
 
 ### 6. Scoring, pass and end of game
-- `countDiscs()` - score after each move
+- `countDiscs()` - reused from phase 1, score after each move
 - `hasMoves()` - pass handling
 - `isGameOver()` - neither player can move / board full
 - `printWinner()` - winner or draw
