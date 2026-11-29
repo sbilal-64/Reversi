@@ -19,6 +19,23 @@ void initBoard(char board[][8], int size)
     board[4][4] = 'W';
 
 }
+
+int countDiscs(char board[][8], int size, char colour)
+{
+    int count = 0;
+    for (int i = 0; i < size; i++)
+    {
+        for (int j = 0; j < size; j++)
+        {
+            if (board[i][j] == colour)
+            {
+                count++;
+            }
+        }
+    }
+    return count;
+}
+
 void displayBoard(char board[][8], int size)
 {
     cout << "  ";
@@ -36,6 +53,7 @@ void displayBoard(char board[][8], int size)
         }
         cout << endl;
     }
+    cout << "\nBlack: " << countDiscs(board, size, 'B') << "   White: " << countDiscs(board, size, 'W') << endl;
 }
 int main()
 {
