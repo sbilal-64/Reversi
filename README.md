@@ -7,7 +7,7 @@ The GUI is going to be a separate SFML front end built on top of the same consol
 
 ### 1. Board and display
 - `initBoard()` - standard starting position
-- `printBoard()` - board with coordinates and disc counts
+- `displayBoard()` - board with coordinates and disc counts
 
 ### 2. Move input and turns
 - `parseMove()` - e.g. `"d3"` -> row/col, rejecting invalid input
