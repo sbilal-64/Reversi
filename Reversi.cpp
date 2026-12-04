@@ -152,6 +152,52 @@ void displayBoard(char board[][8], int size)
     cout << "\nBlack: " << countDiscs(board, size, 'B') << "   White: " << countDiscs(board, size, 'W') << endl;
 }
 
+void printBoard(char board[][8], int size, char colour)
+{
+    cout << "  ";
+    for (int i = 0; i < size; i++)
+    {
+        cout << char(97 + i) << ' ';
+    }
+    cout << endl;
+
+    for (int i = 0; i < size; i++)
+    {
+        cout << i + 1 << ' ';
+        for (int j = 0; j < size; j++)
+        {
+            if (board[i][j] == '.' && isValidMove(board, size, i, j, colour))
+            {
+                cout << "* ";
+            }
+            else
+            {
+                cout << board[i][j] << " ";
+            }
+        }
+        cout << endl;
+    }
+
+    cout << "\nBlack: " << countDiscs(board, size, 'B')
+         << "   White: " << countDiscs(board, size, 'W') << endl;
+
+    int rows[64];
+    int cols[64];
+    int n = getValidMoves(board, size, colour, rows, cols);
+
+    cout << colour << " legal moves:";
+    if (n == 0)
+    {
+        cout << " none";
+    }
+    for (int k = 0; k < n; k++)
+    {
+        cout << " " << char('a' + cols[k]) << rows[k] + 1;
+    }
+    cout << endl;
+}
+
+
 int main()
 {
     char board[8][8];
@@ -163,7 +209,7 @@ int main()
 
     while (true)
     {
-        displayBoard(board, 8);
+        printBoard(board,8,turn);
 
         cout << "\n"
              << turn << "'s turn to move. Enter a move (eg d3) : ";
