@@ -3,9 +3,12 @@
 #include <iomanip>
 using namespace std;
 
-void initBoard(char board[][8], int size) {
-    for (int i = 0; i < size; i++) {
-        for (int j = 0; j < size; j++) {
+void initBoard(char board[][8], int size)
+{
+    for (int i = 0; i < size; i++)
+    {
+        for (int j = 0; j < size; j++)
+        {
             board[i][j] = '.';
         }
     }
@@ -14,14 +17,17 @@ void initBoard(char board[][8], int size) {
     board[3][4] = 'B';
     board[4][3] = 'B';
     board[4][4] = 'W';
-
 }
 
-int countDiscs(char board[][8], int size, char colour) {
+int countDiscs(char board[][8], int size, char colour)
+{
     int count = 0;
-    for (int i = 0; i < size; i++) {
-        for (int j = 0; j < size; j++) {
-            if (board[i][j] == colour) {
+    for (int i = 0; i < size; i++)
+    {
+        for (int j = 0; j < size; j++)
+        {
+            if (board[i][j] == colour)
+            {
                 count++;
             }
         }
@@ -29,25 +35,31 @@ int countDiscs(char board[][8], int size, char colour) {
     return count;
 }
 
-char switchPlayer(char colour) {
-    if (colour == 'B') {
+char switchPlayer(char colour)
+{
+    if (colour == 'B')
+    {
         return 'W';
     }
     return 'B';
 }
 
-bool parseMove(string move_txt, int &row, int &col, int board_size) {
-    if (move_txt.size() != 2) {
+bool parseMove(string move_txt, int &row, int &col, int board_size)
+{
+    if (move_txt.size() != 2)
+    {
         return false;
     }
 
     char colChar = move_txt[0];
     char rowChar = move_txt[1];
 
-    if (colChar < 'a' || colChar > 'a' + board_size - 1) {
+    if (colChar < 'a' || colChar > 'a' + board_size - 1)
+    {
         return false;
     }
-    if (rowChar < '1' || rowChar > '1' + board_size - 1) {
+    if (rowChar < '1' || rowChar > '1' + board_size - 1)
+    {
         return false;
     }
 
@@ -56,16 +68,83 @@ bool parseMove(string move_txt, int &row, int &col, int board_size) {
     return true;
 }
 
+bool inBounds(int row, int col, int size)
+{
+    return row >= 0 && row < size && col >= 0 && col < size;
+}
 
-void displayBoard(char board[][8], int size) {
+int countFlips(char board[][8], int size, int row, int col, char colour)
+{
+    if (!inBounds(row, col, size))
+    {
+        return 0;
+    }
+    if (board[row][col] != '.')
+    {
+        return 0;
+    }
+
+    char opponent = switchPlayer(colour);
+    int dr[8] = {-1, -1, -1, 0, 0, 1, 1, 1};
+    int dc[8] = {-1, 0, 1, -1, 1, -1, 0, 1};
+    int total = 0;
+    for (int d = 0; d < 8; d++)
+    {
+        int r = row + dr[d];
+        int c = col + dc[d];
+        int caught = 0;
+
+        while (inBounds(r, c, size) && board[r][c] == opponent)
+        {
+            caught++;
+            r += dr[d];
+            c += dc[d];
+        }
+
+        if (caught > 0 && inBounds(r, c, size) && board[r][c] == colour)
+        {
+            total += caught;
+        }
+    }
+    return total;
+}
+
+bool isValidMove(char board[][8], int size, int row, int col, char colour)
+{
+    return countFlips(board, size, row, col, colour) > 0;
+}
+
+int getValidMoves(char board[][8], int size, char colour, int rows[], int cols[])
+{
+    int count = 0;
+    for (int i = 0; i < size; i++)
+    {
+        for (int j = 0; j < size; j++)
+        {
+            if (isValidMove(board, size, i, j, colour))
+            {
+                rows[count] = i;
+                cols[count] = j;
+                count++;
+            }
+        }
+    }
+    return count;
+}
+
+void displayBoard(char board[][8], int size)
+{
     cout << "  ";
-    for (int i = 0; i < size; i++) {
+    for (int i = 0; i < size; i++)
+    {
         cout << char(97 + i) << ' ';
     }
     cout << endl;
-    for (int i = 0; i < size; i++) {
+    for (int i = 0; i < size; i++)
+    {
         cout << i + 1 << ' ';
-        for (int j = 0; j < size; j++) {
+        for (int j = 0; j < size; j++)
+        {
             cout << board[i][j] << " ";
         }
         cout << endl;
@@ -73,7 +152,8 @@ void displayBoard(char board[][8], int size) {
     cout << "\nBlack: " << countDiscs(board, size, 'B') << "   White: " << countDiscs(board, size, 'W') << endl;
 }
 
-int main() {
+int main()
+{
     char board[8][8];
     char turn = 'B';
     string input;
@@ -81,16 +161,20 @@ int main() {
 
     initBoard(board, 8);
 
-    while (true) {
+    while (true)
+    {
         displayBoard(board, 8);
 
-        cout << "\n" << turn << "'s turn to move. Enter a move (eg d3) : ";
+        cout << "\n"
+             << turn << "'s turn to move. Enter a move (eg d3) : ";
         cin >> input;
-        if (!cin) {
+        if (!cin)
+        {
             break;
         }
 
-        if (!parseMove(input, row, col, 8)) {
+        if (!parseMove(input, row, col, 8))
+        {
             cout << "Invalid input. Please use a letter from a-h and a number from 1-8, e.g. d3.\n\n";
             continue;
         }
