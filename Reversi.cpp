@@ -185,7 +185,7 @@ void printBoard(char board[][8], int size, char colour)
     int cols[64];
     int n = getValidMoves(board, size, colour, rows, cols);
 
-    cout << colour << " legal moves:";
+    cout << colour << "'s legal moves:";
     if (n == 0)
     {
         cout << " none";
@@ -197,6 +197,42 @@ void printBoard(char board[][8], int size, char colour)
     cout << endl;
 }
 
+bool makeMove(char board[][8], int size, int row, int col, char colour)
+{
+    if (!isValidMove(board, size, row, col, colour))
+    {
+        return false;
+    }
+
+    char opponent = switchPlayer(colour);
+    int dr[8] = {-1, -1, -1, 0, 0, 1, 1, 1};
+    int dc[8] = {-1, 0, 1, -1, 1, -1, 0, 1};
+
+    board[row][col] = colour;
+
+    for (int d = 0; d < 8; d++)
+    {
+        int r = row + dr[d];
+        int c = col + dc[d];
+        int caught = 0;
+
+        while (inBounds(r, c, size) && board[r][c] == opponent)
+        {
+            caught++;
+            r += dr[d];
+            c += dc[d];
+        }
+
+        if (caught > 0 && inBounds(r, c, size) && board[r][c] == colour)
+        {
+            for (int step = 1; step <= caught; step++)
+            {
+                board[row + step * dr[d]][col + step * dc[d]] = colour;
+            }
+        }
+    }
+    return true;
+}
 
 int main()
 {
@@ -224,6 +260,13 @@ int main()
             cout << "Invalid input. Please use a letter from a-h and a number from 1-8, e.g. d3.\n\n";
             continue;
         }
+
+        if (!makeMove(board, 8, row, col, turn))
+        {
+            cout << "That square is not a legal move.\n\n";
+            continue;
+        }
+
         turn = switchPlayer(turn);
         cout << "\n";
     }
