@@ -1,6 +1,9 @@
 #include <iostream>
 #include <fstream>
 #include <iomanip>
+#include <string>
+#include <ctime>
+#include <cstdlib>
 using namespace std;
 
 void initBoard(char board[][8], int size)
@@ -565,41 +568,92 @@ void playGame(GameState &g) {
     }
 }
 
-int main()
-{
-    char board[8][8];
-    char turn = 'B';
-    string input;
-    int row, col;
+void showMenu() {
+    cout << "\n========== REVERSI ==========\n"
+         << "1. Two-player game\n"
+         << "2. Play against computer\n"
+         << "3. Load saved game\n"
+         << "4. Help\n"
+         << "5. Quit\n"
+         << "Choose an option : ";
+}
 
-    initBoard(board, 8);
+int main() {
+    srand((unsigned int)time(0));
 
-    while (true)
-    {
-        printBoard(board, 8, turn);
-
-        cout << "\n"
-             << turn << "'s turn to move. Enter a move (eg d3) : ";
-        cin >> input;
-        if (!cin)
-        {
+    while (true) {
+        showMenu();
+        string choice;
+        if (!(cin >> choice)) {
             break;
         }
 
-        if (!parseMove(input, row, col, 8))
-        {
-            cout << "Invalid input. Please use a letter from a-h and a number from 1-8, e.g. d3.\n\n";
-            continue;
+        if (choice == "1") {
+            GameState g;
+            initBoard(g.board, 8);
+            g.turn = 'B';
+            g.vsComputer = false;
+            g.computerColour = 'W';
+            g.difficulty = 1;
+            playGame(g);
         }
 
-        if (!makeMove(board, 8, row, col, turn))
-        {
-            cout << "That square is not a legal move.\n\n";
-            continue;
+        else if (choice == "2") {
+            GameState g;
+            initBoard(g.board, 8);
+            g.turn = 'B';
+            g.vsComputer = true;
+            string difficultyChoice;
+            cout << "Difficulty level (1: Easy, 2: Medium): ";
+            cin >> difficultyChoice;
+            if (difficultyChoice == "1") {
+                g.difficulty = 0;
+            }
+            else {
+                g.difficulty = 1;
+            }
+
+            string sideChoice;
+            cout << "Play as (B)Black or (W)White: ";
+            cin >> sideChoice;
+            char human = 'B';
+            if (!sideChoice.empty() && (sideChoice[0] == 'W' || sideChoice[0] == 'w')) {
+                human = 'W';
+            }
+            g.computerColour = switchPlayer(human);
+
+            playGame(g);
         }
 
-        turn = switchPlayer(turn);
-        cout << "\n";
+        else if (choice == "3") {
+            GameState g;
+            initBoard(g.board, 8);
+            g.turn = 'B';
+            g.vsComputer = false;
+            g.computerColour = 'W';
+            g.difficulty = 1;
+
+            if (loadGame("save.txt", g)) {
+                cout << "Loaded game from save.txt\n";
+                playGame(g);
+            }
+
+            else {
+                cout << "Could not load the game from save.txt\n";
+            }
+        }
+
+        else if (choice == "4") {
+            printHelp();
+        }
+
+        else if (choice == "5") {
+            break;
+        }
+
+        else {
+            cout << "Invalid choice.\n";
+        }
     }
     return 0;
 }
