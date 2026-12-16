@@ -346,6 +346,107 @@ bool saveGame(string filename, GameState g)
     fout << g.computerColour << " " << g.difficulty << "\n";
     return true;
 }
+void stripChar(string &s)
+{
+    if (s.size() > 0 && s[s.size() - 1] == '\r')
+    {
+        s = s.substr(0, s.size() - 1);
+    }
+}
+
+bool loadGame(string filename, GameState &g)
+{
+    ifstream fin(filename);
+    if (!fin)
+    {
+        return false;
+    }
+
+    string line;
+    if (!getline(fin, line))
+    {
+        return false;
+    }
+    stripChar(line);
+    if (line != "REVERSI 1")
+    {
+        return false;
+    }
+
+    char newBoard[8][8];
+    for (int i = 0; i < 8; i++)
+    {
+        if (!getline(fin, line))
+        {
+            return false;
+        }
+        stripChar(line);
+        if ((int)line.size() != 8)
+        {
+            return false;
+        }
+        for (int j = 0; j < 8; j++)
+        {
+            char ch = line[j];
+            if (ch != 'B' && ch != 'W' && ch != '.')
+            {
+                return false;
+            }
+            newBoard[i][j] = ch;
+        }
+    }
+
+    if (!getline(fin, line))
+    {
+        return false;
+    }
+    stripChar(line);
+    if (line != "B" && line != "W")
+    {
+        return false;
+    }
+    char newTurn = line[0];
+
+    if (!getline(fin, line))
+    {
+        return false;
+    }
+    stripChar(line);
+    if (line != "0" && line != "1")
+    {
+        return false;
+    }
+    bool newVsComputer = (line[0] == '1');
+
+    char newComputerColour = 'W';
+    int newDifficulty = 1;
+    char fileColour;
+    int fileDifficulty;
+    if (fin >> fileColour >> fileDifficulty)
+    {
+        if (fileColour == 'B' || fileColour == 'W')
+        {
+            newComputerColour = fileColour;
+        }
+        if (fileDifficulty == 0 || fileDifficulty == 1)
+        {
+            newDifficulty = fileDifficulty;
+        }
+    }
+
+    for (int i = 0; i < 8; i++)
+    {
+        for (int j = 0; j < 8; j++)
+        {
+            g.board[i][j] = newBoard[i][j];
+        }
+    }
+    g.turn = newTurn;
+    g.vsComputer = newVsComputer;
+    g.computerColour = newComputerColour;
+    g.difficulty = newDifficulty;
+    return true;
+}
 
 void printHelp()
 {
