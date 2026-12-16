@@ -28,23 +28,28 @@ The GUI is going to be a separate SFML front end built on top of the same consol
 
 ### 6. Scoring, pass and end of game
 - `countDiscs()` - reused from phase 1, score after each move
-- `hasMoves()` - pass handling
+- `hasMoves()` - checks if a player has any legal move for pass handling
 - `isGameOver()` - neither player can move / board full
-- `printWinner()` - winner or draw
+- `printWinner()` - winner or draw with final disc count
 
 ### 7. Computer opponent
-- `computerMove()` - greedy: most discs flipped, ties broken by the first square in reading order (a1, b1, ... h8)
+- `computerMove()` - medium: greedy, most discs flipped, ties broken by the first square in reading order (a1, b1, ... h8)
+- `randomMove()` - easy: picks a random legal move (bonus difficulty level)
+- `GameState` - struct storing the board, turn, game mode, computer side and difficulty
 
 ### 8. Save and load
-- `saveGame()` - board, side to move, game mode stored in a txt file
+- `saveGame()` - board, side to move, game mode and computer difficulty stored in a txt file
 - `loadGame()` - load the save file with validation
+- `stripChar()` - helper that removes a trailing carriage return from loaded lines
 
 ### 9. Game modes and menu
-- `showMenu()` - two-player or vs computer
+- `showMenu()` - main menu: two-player, vs computer, load game, help, quit
+- `playGame()` - runs a game: board display, pass handling, computer turns, commands and input validation
 
 ### 10. Robustness and demo
-- Input validation, help and quit commands, demo game
-
+- `printHelp()` - lists the in-game commands
+- `hint` command - shows the move the computer would play and how many discs it flips (bonus)
+- Input validation in every move, help and quit commands, demo game
 ## GUI (Bonus)
 
 SFML front end in a separate module, reusing the game logic:
