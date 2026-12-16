@@ -284,37 +284,67 @@ bool computerMove(char board[][8], int size, char colour, int &row, int &col)
     return true;
 }
 
-bool hasMoves(char board[][8], int size, char colour) {
+bool hasMoves(char board[][8], int size, char colour)
+{
     int rows[64];
     int cols[64];
     return getValidMoves(board, size, colour, rows, cols) > 0;
 }
 
-bool isGameOver(char board[][8], int size, char turn) {
-    if (hasMoves(board, size, turn)) {
+bool isGameOver(char board[][8], int size, char turn)
+{
+    if (hasMoves(board, size, turn))
+    {
         return false;
     }
-    if (hasMoves(board, size, switchPlayer(turn))) {
+    if (hasMoves(board, size, switchPlayer(turn)))
+    {
         return false;
     }
     return true;
 }
 
-void printWinner(char board[][8], int size) {
+void printWinner(char board[][8], int size)
+{
     int black = countDiscs(board, size, 'B');
     int white = countDiscs(board, size, 'W');
 
     cout << "\nGame over.";
     cout << "\nBlack: " << black << " discs,   White: " << white << " discs." << endl;
-    if (black > white) {
+    if (black > white)
+    {
         cout << "Black wins!\n";
     }
-    else if (white > black) {
+    else if (white > black)
+    {
         cout << "White wins!\n";
     }
-    else {
+    else
+    {
         cout << "The game is a  draw.\n";
     }
+}
+bool saveGame(string filename, GameState g)
+{
+    ofstream fout(filename);
+    if (!fout)
+    {
+        return false;
+    }
+
+    fout << "REVERSI 1\n"; // this is the format im using for validation when we read this file to load the game.
+    for (int i = 0; i < 8; i++)
+    {
+        for (int j = 0; j < 8; j++)
+        {
+            fout << g.board[i][j];
+        }
+        fout << "\n";
+    }
+    fout << g.turn << "\n";
+    fout << (g.vsComputer ? 1 : 0) << "\n";
+    fout << g.computerColour << " " << g.difficulty << "\n";
+    return true;
 }
 
 int main()
@@ -328,7 +358,7 @@ int main()
 
     while (true)
     {
-        printBoard(board,8,turn);
+        printBoard(board, 8, turn);
 
         cout << "\n"
              << turn << "'s turn to move. Enter a move (eg d3) : ";
