@@ -347,6 +347,17 @@ bool saveGame(string filename, GameState g)
     return true;
 }
 
+void printHelp()
+{
+    cout << "\nHere are the Game Commands:\n"
+         << "  a move like d3  - file a-h then rank 1-8\n"
+         << "  hint            - show the move the computer would play\n"
+         << "  save            - save the game to a text file called save.txt\n"
+         << "  load            - load the game from save.txt\n"
+         << "  help            - show this help menu\n"
+         << "  quit            - leave the current game\n\n";
+}
+
 int main()
 {
     char board[8][8];
