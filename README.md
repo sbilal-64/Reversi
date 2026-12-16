@@ -1,7 +1,8 @@
 # Reversi
 
 Console Reversi on an 8x8 board, written in C++.
-The GUI is going to be a separate SFML front end built on top of the same console game logic.
+The GUI is a separate SFML program named `Reversi_GUI` using the same game logic.
+For ease, a pre-compiled .exe file, `Reversi_GUI.exe` has also been added.
 
 ## Phase 1 - Foundation
 
@@ -50,9 +51,21 @@ The GUI is going to be a separate SFML front end built on top of the same consol
 - `printHelp()` - lists the in-game commands
 - `hint` command - shows the move the computer would play and how many discs it flips (bonus)
 - Input validation in every move, help and quit commands, demo game
+
 ## GUI (Bonus)
 
-SFML front end in a separate module, reusing the game logic:
+- `loadFont()` - finds a usable system font for Windows, Linux or macOS
+- `drawBoard()` - board grid, round discs and last-move yellowish outline
+- `drawValidMoves()` - yellow legal move markers
+- `drawMenu()` / `drawButton()` / `menuButtonAt()` - clickable main menu: two players, vs computer easy, vs computer medium, quit
+- `computerTurn()` - runs the computer's turn using the same `randomMove()` (easy) and `computerMove()` (medium) logic as the console version
+- `settleTurn()` - pass handling and game-over detection
+- Mouse input places discs, `R` restarts the current mode, `Esc` returns to the menu
+- Shows turn, score, computer move notice, winner/draw message and pass notice
 
-- `drawBoard()` - board and round discs
-- `drawValidMoves()` - legal move markers displayed
+### Build and run
+
+- **Windows (prebuilt, no setup):** run `Reversi_GUI.exe` directly — it is a standalone executable that needs no DLLs or SFML installation.
+- **Windows from source:** install SFML 2.x for your compiler, then run
+  `g++ -std=c++17 Reversi_GUI.cpp -o Reversi_GUI.exe -IC:/SFML/include -LC:/SFML/lib -lsfml-graphics -lsfml-window -lsfml-system`
+  and make sure SFML's `bin` folder is on `PATH` (or copy its DLLs next to the exe).
