@@ -1,6 +1,8 @@
 #include <iostream>
 #include <fstream>
 #include <iomanip>
+#include <cstdlib>
+#include <ctime>
 using namespace std;
 
 void initBoard(char board[][8], int size)
@@ -234,6 +236,56 @@ bool makeMove(char board[][8], int size, int row, int col, char colour)
     return true;
 }
 
+struct GameState
+{
+    char board[8][8];
+    char turn;
+    bool vsComputer;
+    char computerColour;
+    int difficulty; // 0 = easy (random), 1 = medium (greedy)
+};
+
+bool randomMove(char board[][8], int size, char colour, int &row, int &col)
+{
+    int rows[64];
+    int cols[64];
+    int n = getValidMoves(board, size, colour, rows, cols);
+    if (n == 0)
+    {
+        return false;
+    }
+    int k = rand() % n;
+    row = rows[k];
+    col = cols[k];
+    return true;
+}
+
+bool computerMove(char board[][8], int size, char colour, int &row, int &col)
+{
+    int rows[64];
+    int cols[64];
+    int n = getValidMoves(board, size, colour, rows, cols);
+    if (n == 0)
+    {
+        return false;
+    }
+
+    int bestIndex = 0;
+    int bestFlips = -1;
+    for (int k = 0; k < n; k++)
+    {
+        int flips = countFlips(board, size, rows[k], cols[k], colour);
+        if (flips > bestFlips)
+        {
+            bestFlips = flips;
+            bestIndex = k;
+        }
+    }
+    row = rows[bestIndex];
+    col = cols[bestIndex];
+    return true;
+}
+
 int main()
 {
     char board[8][8];
@@ -245,7 +297,7 @@ int main()
 
     while (true)
     {
-        printBoard(board,8,turn);
+        printBoard(board, 8, turn);
 
         cout << "\n"
              << turn << "'s turn to move. Enter a move (eg d3) : ";
