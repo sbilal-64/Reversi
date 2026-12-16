@@ -459,6 +459,112 @@ void printHelp()
          << "  quit            - leave the current game\n\n";
 }
 
+void playGame(GameState &g) {
+    while (true) {
+        printBoard(g.board, 8, g.turn);
+        if (isGameOver(g.board, 8, g.turn)) {
+            printWinner(g.board, 8);
+            break;
+        }
+
+        if (!hasMoves(g.board, 8, g.turn)) {
+            cout << "\n" << g.turn << " has no legal move - pass.\n";
+            g.turn = switchPlayer(g.turn);
+            continue;
+        }
+
+        if (g.vsComputer && g.turn == g.computerColour) {
+            int r = 0;
+            int c = 0;
+            bool found = false;
+            if (g.difficulty == 0) {
+                found = randomMove(g.board, 8, g.turn, r, c);
+            }
+            else {
+                found = computerMove(g.board, 8, g.turn, r, c);
+            }
+            if (!found) {
+                break;
+            }
+
+            makeMove(g.board, 8, r, c, g.turn);
+            cout << "\nComputer (" << g.turn << ") plays "
+                 << char('a' + c) << r + 1 << "\n";
+
+            g.turn = switchPlayer(g.turn);
+            continue;
+        }
+
+        cout << "\n" << g.turn << "'s turn to move. Enter a move (eg d3) : ";
+        string input;
+        if (!(cin >> input)) {
+            return;
+        }
+
+        for (int i = 0; i < (int)input.size(); i++) {
+            if (input[i] >= 'A' && input[i] <= 'Z') {
+                input[i] = input[i] - 'A' + 'a';
+            }
+        }
+
+        if (input == "help") {
+            printHelp();
+            continue;
+        }
+        if (input == "quit") {
+            return;
+        }
+
+        if (input == "hint") {
+            int r = 0;
+            int c = 0;
+            if (computerMove(g.board, 8, g.turn, r, c)) {
+                int flips = countFlips(g.board, 8, r, c, g.turn);
+                cout << "Hint: " << char('a' + c) << r + 1
+                     << " (flips " << flips << ")\n";
+            }
+            continue;
+        }
+
+        if (input == "save") {
+            if (saveGame("save.txt", g)) {
+                cout << "Saved to save.txt\n";
+            }
+
+            else {
+                cout << "Could not save.\n";
+            }
+            continue;
+        }
+
+        if (input == "load") {
+            if (loadGame("save.txt", g)) {
+                cout << "Loaded save.txt\n";
+            }
+
+            else {
+                cout << "Could not load save.txt\n";
+            }
+            continue;
+        }
+
+        int row = 0;
+        int col = 0;
+        if (!parseMove(input, row, col, 8)) {
+            cout << "Invalid input. Please use a letter from a-h and a number from 1-8, e.g. d3.\n\n";
+            continue;
+        }
+
+        if (!isValidMove(g.board, 8, row, col, g.turn)) {
+            cout << "That square is not a legal move.\n\n";
+            continue;
+        }
+
+        makeMove(g.board, 8, row, col, g.turn);
+        g.turn = switchPlayer(g.turn);
+    }
+}
+
 int main()
 {
     char board[8][8];
