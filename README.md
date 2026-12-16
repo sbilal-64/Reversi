@@ -1,7 +1,7 @@
 # Reversi
 
 Console Reversi on an 8x8 board, written in C++.
-The GUI is a separate SFML program named `Reversi_GUI` using the same game logic.
+The GUI is a separate SFML program named `Reversi_GUI.cpp` using the same game logic.
 For ease, a pre-compiled .exe file, `Reversi_GUI.exe` has also been added.
 
 ## Phase 1 - Foundation
