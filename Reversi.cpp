@@ -1,8 +1,6 @@
 #include <iostream>
 #include <fstream>
 #include <iomanip>
-#include <cstdlib>
-#include <ctime>
 using namespace std;
 
 void initBoard(char board[][8], int size)
@@ -242,7 +240,7 @@ struct GameState
     char turn;
     bool vsComputer;
     char computerColour;
-    int difficulty; // 0 = easy (random), 1 = medium (greedy)
+    int difficulty;
 };
 
 bool randomMove(char board[][8], int size, char colour, int &row, int &col)
@@ -286,6 +284,39 @@ bool computerMove(char board[][8], int size, char colour, int &row, int &col)
     return true;
 }
 
+bool hasMoves(char board[][8], int size, char colour) {
+    int rows[64];
+    int cols[64];
+    return getValidMoves(board, size, colour, rows, cols) > 0;
+}
+
+bool isGameOver(char board[][8], int size, char turn) {
+    if (hasMoves(board, size, turn)) {
+        return false;
+    }
+    if (hasMoves(board, size, switchPlayer(turn))) {
+        return false;
+    }
+    return true;
+}
+
+void printWinner(char board[][8], int size) {
+    int black = countDiscs(board, size, 'B');
+    int white = countDiscs(board, size, 'W');
+
+    cout << "\nGame over.";
+    cout << "\nBlack: " << black << " discs,   White: " << white << " discs." << endl;
+    if (black > white) {
+        cout << "Black wins!\n";
+    }
+    else if (white > black) {
+        cout << "White wins!\n";
+    }
+    else {
+        cout << "The game is a  draw.\n";
+    }
+}
+
 int main()
 {
     char board[8][8];
@@ -297,7 +328,7 @@ int main()
 
     while (true)
     {
-        printBoard(board, 8, turn);
+        printBoard(board,8,turn);
 
         cout << "\n"
              << turn << "'s turn to move. Enter a move (eg d3) : ";
